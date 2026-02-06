@@ -2,133 +2,332 @@
 ![ImageJ](https://img.shields.io/badge/ImageJ-Macro-blue)
 ![Status](https://img.shields.io/badge/status-Prototype--Stable-yellow)
 
-# MagiCAL
+---
 
-**MagiCAL** (*Multimodal Automated Intensity-normalized Contrast-Adjusted Local-enhancement*) is an **ImageJ macro-based pipeline** designed to standardize preprocessing of fluorescent microscopy images. It ensures reproducibility and visual consistency across imaging batches, users, and modalities by automating background subtraction, contrast enhancement, and intensity normalization.
+# MagiCAL 🧙‍♂️
 
-This tool is ideal for labs working with:
-- Fluorescent imaging data
-- Multi-user imaging datasets
-- Cross-condition image comparison
-- High-throughput preprocessing
+**Modular Automated Group of Image Contrast And Local processing**
+
+*MagiCAL* is a collection of **ImageJ/Fiji macros** for reproducible, batch-based image preprocessing and analysis, primarily designed for **microscopy and biological imaging workflows**.
+
+The package provides modular pipelines for:
+
+* Contrast normalization
+* Background subtraction
+* Local contrast enhancement (CLAHE)
+* Z-stack projection
+* Tissue masking and edge trimming
+* Cluster-based cropping and montage generation
+
+All macros are designed to be:
+
+* **Resolution-independent**
+* **Batch-compatible**
+* **Reproducible**
+* **User-interactive (parameter dialogs)**
 
 ---
 
-## ✨ Key Features
+## Requirements
 
-- Batch processing of `.tiff` image stacks
-- 16-bit to 8-bit image conversion with scaling
-- CLAHE (local contrast enhancement)
-- Gaussian background subtraction
-- Global intensity normalization
-- Auto contrast and brightness stretching
-- Structured file saving with suffix tagging
-- Fully automated – no manual tuning needed
+* **Fiji / ImageJ** (recommended: Fiji)
+* Supported input formats:
+
+  * `.tif`, `.tiff`, `.png` (depending on macro)
 
 ---
 
-## 📁 Input Requirements
+## Installation
 
-Place your `.tiff` images in a folder. Each image should be a stacked TIFF (single or multi-slice).
+1. Clone or download this repository.
+2. Open Fiji / ImageJ.
+3. Drag any macro (`.ijm`) file into Fiji, or place them in:
 
-**Example Folder Structure:**
-```plaintext
-YourInputFolder/
-├── sample1.tiff
-├── sample2.tiff
-└── ...
+   ```
+   Fiji.app/macros/
+   ```
+4. Run from:
+
+   ```
+   Plugins → Macros → Run...
+   ```
+
+---
+
+## Overview of Macros
+
+### 1. `BagSub.ijm`
+
+**Batch background subtraction & contrast enhancement**
+
+Pipeline:
+
+```
+16-bit conversion  
+→ Unsharp Mask  
+→ CLAHE (adaptive, resolution-scaled)  
+→ Rolling-ball background subtraction  
+→ Auto contrast  
+→ Save
 ```
 
+Input:
+
+* Folder of `.tif/.tiff` images
+
+Output:
+
+* Processed images with suffix:
+
+  ```
+  *_BagSub.tif
+  ```
+
+Use case:
+
+* General preprocessing for microscopy images before segmentation or quantification.
+
 ---
 
-## 🖼️ Output
+### 2. `BagSub_V2 / MagicVJ.ijm`
 
-Processed images are saved in the **a separate output folder** with a `_processed.tif` suffix.
+**Advanced adaptive normalization pipeline**
 
-```plaintext
-YourInputFolder/
-├── sample1_processed.tif
-├── sample2_processed.tif
-└── ...
+Pipeline:
+
+```
+Enhance contrast  
+→ Gaussian background subtraction  
+→ CLAHE (fast or accurate)  
+→ Global intensity normalization  
+→ Save
 ```
 
----
+Features:
 
-## 🔁 Processing Steps
+* Adaptive CLAHE block size based on image width
+* Optional fast CLAHE mode
+* Resolution-invariant processing
 
-For each image, **MagiCAL** performs the following sequence:
+Input:
 
-1. **Load Image**
-2. **Convert to 16-bit**
-3. **Enhance Global Brightness & Contrast**
-4. **Apply Gaussian Blur (σ = 7) to Background**
-5. **Subtract Blurred Background**
-6. **Apply CLAHE for Local Enhancement**
-7. **Normalize Intensities to 0–255 Range**
-8. **Convert to 8-bit**
-9. **Save as `_processed.tif`**
-10. **Clean up intermediate images**
+* Folder of `.tif/.tiff`
 
----
+Output:
 
-##  Example Use Cases
+* Files saved as:
 
-- Imaging core facilities standardizing data from multiple users
-- Preprocessing GFP-expressing brain slices before quantification
-- Comparing intensity across sessions or devices
-- Automated quality control pipelines
+  ```
+  *_MagicVJ.tif
+  ```
+
+Use case:
+
+* Robust intensity normalization across datasets and experiments.
 
 ---
 
-##  How to Use
+### 3. `PseudoSoma.ijm`
 
-1. **Open Fiji (ImageJ)**
-   - Download from: https://imagej.net/software/fiji
+**Gaussian-based background subtraction + CLAHE**
 
-2. **Run the Macro**
-   - `Plugins > Macros > Run...`
-   - Select the file: `MagiCAL.ijm`
+Pipeline:
 
-3. **Select Input Folder**
-   - Choose the folder containing your `.tiff` images when prompted
-  
-4. **Select Output Folder**
-   - Choose the folder in which the processed `.tiff` images are to be saved
-
-5. **Wait for Processing**
-   - The script will process all images and save results automatically
-
----
-
-##  Requirements
-
-- Fiji / ImageJ with macro support (tested on Fiji 2.14.0)
-- Images in `.tiff` format
-- Optional: Sufficient RAM for large image stacks
-
----
-
-##  Repository Structure
-
-```plaintext
-MagiCAL/
-├── MagiCAL.ijm                # ImageJ macro script
-├── README.md                  # Project documentation
-├── .gitignore                 # Ignore temp/image files
-├── sample_images/             # (Optional) Sample test images
-└── processed_outputs/         # (Optional) Example outputs
+```
+Auto contrast  
+→ Gaussian background estimation  
+→ Subtraction  
+→ CLAHE  
+→ Global rescaling to 8-bit  
+→ Save
 ```
 
+Input:
+
+* Folder of `.tif/.tiff`
+
+Output:
+
+```
+*_iba1_processed.tif
+```
+
+Use case:
+
+* Cell body / soma enhancement, especially for Iba1 or similar stains.
+
 ---
 
-##  Future Features (Planned)
+### 4. `EdgiCut.ijm`
 
-- Multi-channel image compatibility
-- GUI for parameter tuning (sigma, CLAHE block size, etc.)
-- Optional output folder selection
-- Logging system for tracking batch runs
+**Edge trimming & tissue masking**
+
+Pipeline:
+
+```
+Enhance contrast  
+→ Apply LUT (lock contrast)  
+→ Maximum filter  
+→ Gaussian blur  
+→ Auto threshold  
+→ Morphology (erosion)  
+→ Mask original image  
+→ Save
+```
+
+Input:
+
+* Folder of `.tif/.tiff`
+
+Output:
+
+```
+*_Trimmed.tif
+```
+
+Use case:
+
+* Automatic removal of background and extraction of tissue regions.
 
 ---
+
+### 5. `zSqueeze.ijm`
+
+**Z-stack projection with optional preprocessing**
+
+Features:
+
+* Optional rolling-ball background subtraction
+* Optional unsharp masking
+* User-selectable Z-projection method
+
+Pipeline:
+
+```
+(Stack to images)  
+→ (optional) Background subtraction  
+→ Z-projection (mean / max / sum / etc.)  
+→ (optional) Unsharp mask  
+→ Save
+```
+
+Input:
+
+* Folder of Z-stack `.tif/.tiff`
+
+Output:
+
+```
+*_zSqueeze.tif
+```
+
+Use case:
+
+* Converting Z-stacks into clean 2D projections for analysis.
+
+---
+
+### 6. `ClusterCropMontage.ijm`
+
+**Cluster-based cropping + stack + montage**
+
+This macro:
+
+* Reads a CSV file containing:
+
+  ```
+  ImageNumber, Cluster, X, Y
+  ```
+* Crops regions around coordinates
+* Groups by cluster
+* Creates:
+
+  * Individual crops
+  * Stack per cluster
+  * Montage per cluster
+
+Input:
+
+* Folder of images (`.png/.tif`)
+* CSV file with coordinates
+
+Output structure:
+
+```
+Output/
+  Cluster_1/
+    *.png (individual crops)
+    Cluster_1_stack.tif
+    Cluster_1_montage.png
+  Cluster_2/
+  ...
+```
+
+Montage rows are **automatically set to the number of images** in the input folder.
+
+Use case:
+
+* Spatial analysis, clustering, ROI extraction, multi-animal comparisons.
+
+---
+
+## Design Philosophy
+
+All MagiCAL macros follow these principles:
+
+### 1. Resolution-independent
+
+Key parameters (e.g. CLAHE block size) scale with image size.
+
+### 2. Modular
+
+Most steps (background subtraction, sharpening, CLAHE) are optional and switchable.
+
+### 3. Batch-first
+
+Every macro processes entire folders, not single images.
+
+### 4. Reproducible
+
+All parameters are:
+
+* Explicit
+* User-defined
+* Printed in the log
+
+---
+
+## Typical Workflow Example
+
+A common pipeline might be:
+
+1. `zSqueeze` → project Z-stacks
+2. `BagSub` or `MagicVJ` → normalize intensities
+3. `EdgiCut` → isolate tissue
+4. `ClusterCropMontage` → extract ROIs
+
+All steps can be done **fully automatically on hundreds of images**.
+
+---
+
+## Who is this for?
+
+MagiCAL is designed for:
+
+* Neuroscience
+* Histology
+* Cell biology
+* Microscopy-based quantification
+* Anyone doing large-scale biological image analysis in Fiji
+
+
+---
+
+## Final Note
+
+MagiCAL is not a single tool.
+It is a **processing framework**: a toolbox of reproducible, modular image pipelines that can be combined, extended, and adapted to new experiments.
+
 
 ##  Author
 
