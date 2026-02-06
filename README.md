@@ -89,7 +89,7 @@ Use case:
 
 ---
 
-### 2. `BagSub_V2 / MagicVJ.ijm`
+### 2. `BagSub_V2`
 
 **Advanced adaptive normalization pipeline**
 
@@ -127,7 +127,7 @@ Use case:
 
 ---
 
-### 3. `PseudoSoma.ijm`
+### 3. `MagicVJ`
 
 **Gaussian-based background subtraction + CLAHE**
 
@@ -158,7 +158,7 @@ Use case:
 
 ---
 
-### 4. `EdgiCut.ijm`
+### 4. `EdgiCut`
 
 **Edge trimming & tissue masking**
 
@@ -191,7 +191,7 @@ Use case:
 
 ---
 
-### 5. `zSqueeze.ijm`
+### 5. `zSqueeze`
 
 **Z-stack projection with optional preprocessing**
 
@@ -227,7 +227,7 @@ Use case:
 
 ---
 
-### 6. `ClusterCropMontage.ijm`
+### 6. `ClusCropMontage`
 
 **Cluster-based cropping + stack + montage**
 
