@@ -149,7 +149,7 @@ Input:
 Output:
 
 ```
-*_iba1_processed.tif
+*.tif
 ```
 
 Use case:
@@ -182,7 +182,7 @@ Input:
 Output:
 
 ```
-*_Trimmed.tif
+*_EdgiCut.tif
 ```
 
 Use case:
