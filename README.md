@@ -44,7 +44,7 @@ All macros are designed to be:
 3. Drag any macro (`.ijm`) file into Fiji, or place them in:
 
    ```
-   Fiji.app/macros/
+   Fiji.app/Plugins/
    ```
 4. Run from:
 
