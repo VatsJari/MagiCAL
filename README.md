@@ -149,7 +149,7 @@ Input:
 Output:
 
 ```
-*.tif
+*MagicVJ.tif
 ```
 
 Use case:
