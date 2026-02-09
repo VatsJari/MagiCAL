@@ -118,7 +118,7 @@ Output:
 * Files saved as:
 
   ```
-  *_MagicVJ.tif
+  *_BagSubV2.tif
   ```
 
 Use case:
