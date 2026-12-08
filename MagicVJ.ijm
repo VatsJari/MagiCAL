@@ -113,7 +113,7 @@ macro "MagicVJ" {
                 
             } else if (bgFilterType == "Rolling Ball") {
                 // Rolling Ball Background Subtraction
-                run("Subtract Background...", "rolling=" + rollingBallRadius + " light");
+                run("Subtract Background...", "rolling=" + rollingBallRadius);
                 // Rename the current image
                 rename("Background_Subtracted");
                 print("  Background: Rolling Ball (radius=" + rollingBallRadius + ")");
